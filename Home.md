@@ -1,6 +1,4 @@
-Welcome to the freespeech-vr wiki!
-
-Updated docs suggestions and workarounds welcome.
+**Update:** Python3 branch supporting gstreamer-1.0 is available for checkout. Some dependencies may need to be updated. These instructions may need updates as well.
 
 ## About
 
@@ -14,7 +12,7 @@ Windows: Installation might work using ossbuild (http://code.google.com/p/ossbui
 
 ## Linux/Cygwin
 
-**Update:** Python3 branch is available. Some packages listed here may need updated versions if planning to check out new python3 branch. Use own judgement.
+**Update:** Python3 branch is available. Some packages listed here need updates versions if planning to check out new python3 branch.
 
 The following packages may be installed through the package manager.
 
@@ -38,7 +36,7 @@ python-simplejson python-xlib pygtk2 git'
 
 ## Ubuntu
 
-Open a terminal and install the pocketsphinx repository: Todo: PPA is outdated. Search for a new ppa containing cmusphinx.
+Open a terminal and install the pocketsphinx repository: Todo: PPA is outdated. Search for a new repository PPA containing cmusphinx.
 
 ```bash
 sudo add-apt-repository ppa:dhuggins/cmusphinx
@@ -64,8 +62,8 @@ sudo ln -s (location, change this) /media/cdrom
 
 ## Testing
 
-Before we begin, load pavucontrol, Audacity (or some other audio recording program that has a recording monitor) and check sound levels.
-Users should be able to record and play back audio at good volume, but not so high that it starts clipping.
+Before we begin, open volume control, pavucontrol, Audacity (or some other audio recording program that has a recording monitor) and check sound levels.
+Users should be able to record and play back audio at good volume, but not so high that it's noisy or clipping.
 
 ```bash
 arecord temp.wav -r 16000
@@ -78,7 +76,7 @@ Test pocketsphinx
 pocketsphinx_continuous
 ```
 
-Say something. (It should print lots of spam while doing some (very basic) speech recognition).
+Say something. (It should print lots of spam while doing some (very basic) speech recognition). Don't stop until it recognizes some speech. Our software depends on a working pocketsphinx installation.
 
 [Download CMU-Cam_Toolkit_v2] 
 (http://www.speech.cs.cmu.edu/SLM/CMU-Cam_Toolkit_v2.tar.gz) and unpack 
@@ -90,7 +88,6 @@ the # sign in front of this line:
 ```bash
 BYTESWAP_FLAG	= -DSLM_SWAP_BYTES
 ```
-
 
 Run `make` to build the tools.
 
@@ -105,7 +102,7 @@ Manually copy the tools from ../bin to somewhere in $PATH like: `/usr/local/bin`
 sudo cp ../bin/* /usr/local/bin/
 ```
 
-The tools expect to write to /usr/tmp
+The tools expect to write to /usr/tmp so create one if it isn't there.
 
 ```bash
 sudo ln -s /tmp /usr/tmp
@@ -194,7 +191,7 @@ It seems that the PocketSphinx folks were trying to add support for capitalized 
     New  N UW
 ```
 
-Now train the new grammar, by using the capatalized form in a few sentences and pressing the Learn button. PocketSphinx will henceforth decide the capitalization depending on the context in which it appears. We tested it and it works! It capitalizes words like "New Mexico" and "The United States of America" but does not capitalize "altered states" nor "new pants". This is a wild idea, but maybe we could make a dictionary containing _both_ capitalized and un-capitalized words. That would save us the effort of going through and capitalizing all the proper names. The only question is would the resulting dictionary be too big? The solution is probably to propose a patch to make make PocketSphinx ignore case in the dictionary, using the capatalization as it is found in the corpus, not the dictionary.
+Now train the new grammar, by using the capatalized form in a few sentences and pressing the Learn button. PocketSphinx will henceforth decide the capitalization depending on the context in which it appears. We tested it and it works! It capitalizes words like "New Mexico" and "The United States of America" but does not capitalize "altered states" nor "new pants". This is a wild idea, but maybe we could make a dictionary containing _both_ capitalized and un-capitalized words. That would save us the effort of going through and capitalizing all the proper names. The only question is would the resulting dictionary be too big? The solution is probably to propose a patch to make PocketSphinx ignore case in the dictionary, using capitalization as it is found in the corpus, not the dictionary.
 
 Don't worry if PocketSphinx learns bad grammar. It's not strictly necessary, but our corpus file, "lm/freespeech.ref.txt" may be manually corrected if it develops poor speech habits. Changes will apply next time anybody presses the "Learn" button.
 
@@ -204,7 +201,7 @@ The language model may be further [tweaked and improved] (http://www.speech.cs.c
 
 If there is a word that it stubbornly refuses to recognize, even after teaching it with several sentences, edit the dictionary: "freespeech.dic"
 
-Sometimes the dictionary pronunciation can be little bit off. Notice that some other words have alternate pronunciations denoted with (2). Go ahead and change the pronunciation or add an alternate and see if it doesn't improve immediately the next time the program starts.
+Sometimes the dictionary pronunciation can be a little bit off. Notice that some other words have alternate pronunciations denoted with (2). Go ahead and change the pronunciation or add an alternate and see if it doesn't improve immediately the next time the program starts.
 
 This dictionary is based on Pocketsphinx's cmu07a.dic because it contains punctuation, such as ".full-stop" and "?question-mark"). See "freespeech.dic" for the list of punctuation and their pronunciations. Adding new words to the dictionary may be done manually, along with their phonetic representation, but we are working on incorporating a word trainer.
 
